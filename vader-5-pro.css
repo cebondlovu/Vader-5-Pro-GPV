@@ -1,457 +1,95 @@
-/* Flydigi Vader 5 Pro - Custom Skin for Gamepad Viewer (?p=1&css=...) */
-
-body {
-  background-color: transparent;
-  margin: 0;
-  overflow: hidden;
-}
-
+/* Vader 5 Pro — realistic Gamepad Viewer skin. Canvas: 750 x 531. */
+body { margin: 0; background: transparent; overflow: hidden; }
 .controller.custom {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 750px;
-  height: 560px;
-  margin: 0;
-  background-color: transparent;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 750 560'%3E%3Cdefs%3E%3ClinearGradient id='body' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%' stop-color='%232a2b30'/%3E%3Cstop offset='45%' stop-color='%2317181b'/%3E%3Cstop offset='100%' stop-color='%230d0d10'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%' stop-color='%23b88d42'/%3E%3Cstop offset='50%' stop-color='%23f0cb78'/%3E%3Cstop offset='100%' stop-color='%23a67c37'/%3E%3C/linearGradient%3E%3CradialGradient id='ring' cx='50%' cy='50%' r='50%'%3E%3Cstop offset='72%' stop-color='%23121316'/%3E%3Cstop offset='86%' stop-color='%23d4ad60'/%3E%3Cstop offset='100%' stop-color='%236b5023'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M180 398 L170 432 Q170 444 184 446 L194 404 Z' fill='%231b1c20' stroke='%234a4d55' stroke-width='2'/%3E%3Cpath d='M570 398 L580 432 Q580 444 566 446 L556 404 Z' fill='%231b1c20' stroke='%234a4d55' stroke-width='2'/%3E%3Cpath d='M235 90 Q375 74 515 90 Q585 98 616 146 Q652 212 678 338 Q700 446 664 494 Q634 528 594 504 Q546 472 510 410 Q482 372 440 370 L310 370 Q268 372 240 410 Q204 472 156 504 Q116 528 86 494 Q50 446 72 338 Q98 212 134 146 Q165 98 235 90 Z' fill='url(%23body)' stroke='%23383a42' stroke-width='2.5'/%3E%3Cpath d='M150 185 Q128 290 120 492' fill='none' stroke='%2309090b' stroke-width='3' opacity='0.65'/%3E%3Cpath d='M600 185 Q622 290 630 492' fill='none' stroke='%2309090b' stroke-width='3' opacity='0.65'/%3E%3Cpath d='M174 480 Q218 446 254 398 Q280 364 318 362 L432 362 Q470 364 496 398 Q532 446 576 480' fill='none' stroke='url(%23gold)' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M294 94 L375 182 L456 94' fill='%23111215' stroke='%232c2e35' stroke-width='2'/%3E%3Ccircle cx='214' cy='205' r='56' fill='url(%23ring)' stroke='%230c0c0e' stroke-width='2'/%3E%3Ccircle cx='214' cy='205' r='46' fill='%230d0e11'/%3E%3Ccircle cx='456' cy='306' r='56' fill='url(%23ring)' stroke='%230c0c0e' stroke-width='2'/%3E%3Ccircle cx='456' cy='306' r='46' fill='%230d0e11'/%3E%3Ccircle cx='214' cy='205' r='51' fill='none' stroke='%23181510' stroke-width='2' stroke-dasharray='3 13'/%3E%3Ccircle cx='456' cy='306' r='51' fill='none' stroke='%23181510' stroke-width='2' stroke-dasharray='3 13'/%3E%3Ccircle cx='286' cy='310' r='50' fill='%23101114' stroke='%232f3138' stroke-width='2'/%3E%3Ccircle cx='548' cy='296' r='15' fill='%2318191d' stroke='%23454852' stroke-width='2'/%3E%3Ctext x='548' y='301' text-anchor='middle' fill='%23a8acb6' font-family='Arial,sans-serif' font-size='13' font-weight='700'%3EZ%3C/text%3E%3Ccircle cx='585' cy='328' r='15' fill='%2318191d' stroke='%23454852' stroke-width='2'/%3E%3Ctext x='585' y='333' text-anchor='middle' fill='%23a8acb6' font-family='Arial,sans-serif' font-size='13' font-weight='700'%3EC%3C/text%3E%3Ctext x='544' y='438' transform='rotate(42 544 438)' text-anchor='middle' fill='%23d8b56b' font-family='Arial,sans-serif' font-size='10' letter-spacing='1.5' font-weight='700'%3EVADER 5 PRO%3C/text%3E%3Crect x='338' y='376' width='26' height='6' rx='3' fill='%2323252a'/%3E%3Crect x='386' y='376' width='26' height='6' rx='3' fill='%2323252a'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: 0 0;
-  background-size: 750px 560px;
+  position: absolute; top: 50%; left: 50%; margin: 0;
+  width: 750px; height: 531px;
+  background: transparent url("https://raw.githubusercontent.com/cebondlovu/Vader-5-Pro-GPV/main/assets/vader-5-pro-base.png") no-repeat 0 0 / 750px 531px;
 }
-
-.custom.disconnected {
-  filter: grayscale(1) opacity(0.45);
+.controller.custom.disconnected { filter: none; opacity: 1; }
+.custom .quadrant, .custom .touchpad, .custom .fstick, .custom .wheels { display: none; }
+.custom .triggers, .custom .bumpers, .custom .arrows, .custom .abxy, .custom .sticks, .custom .dpad {
+  position: absolute; margin: 0; padding: 0; border: 0;
 }
-
-.custom.disconnected div {
-  display: none;
-}
-
-.custom .quadrant,
-.custom .touchpad,
-.custom .fstick {
-  display: none;
-}
-
-/* Triggers (LT / RT) - Analog opacity driven by Gamepad Viewer JS */
-.custom .triggers {
-  position: absolute;
-  left: 162px;
-  top: 20px;
-  width: 426px;
-  height: 48px;
-}
-
-.custom .trigger-button {
-  position: absolute;
-  top: 0;
-  width: 88px;
-  height: 44px;
-  box-sizing: border-box;
-  border-radius: 18px 18px 6px 6px;
-  border: 2px solid #454852;
-  background: #141519;
-  background-image: none;
-  opacity: 1;
-  z-index: 1;
-}
-
-.custom .trigger-button.left {
-  left: 0;
-}
-
-.custom .trigger-button.right {
-  right: 0;
-}
-
-.custom .trigger-button.left::after,
-.custom .trigger-button.right::after {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: Arial, sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  color: #8f94a0;
-}
-
-.custom .trigger-button.left::after {
-  content: "LT";
-}
-
-.custom .trigger-button.right::after {
-  content: "RT";
-}
-
-.custom .trigger {
-  position: absolute;
-  top: 0;
-  width: 88px;
-  height: 44px;
-  box-sizing: border-box;
-  border-radius: 18px 18px 6px 6px;
-  border: 2px solid #ffe4a3;
-  background: linear-gradient(180deg, #ffe299 0%, #d4a64a 100%);
-  background-image: none;
-  box-shadow: 0 0 18px rgba(240, 203, 120, 0.75);
-  opacity: 0;
-  z-index: 2;
-}
-
-.custom .trigger.left {
-  left: 0;
-}
-
-.custom .trigger.right {
-  right: 0;
-}
-
-/* Bumpers (LB / RB) */
-.custom .bumpers {
-  position: absolute;
-  left: 138px;
-  top: 70px;
-  width: 474px;
-  height: 42px;
-}
-
-.custom .bumper {
-  position: absolute;
-  top: 0;
-  width: 136px;
-  height: 30px;
-  box-sizing: border-box;
-  border-radius: 16px 16px 6px 6px;
-  border: 2px solid #4a4d57;
-  background: #1a1b20;
-  background-image: none;
-  background-position: 0 0;
-  opacity: 1;
-  transition: background 0.06s ease, border-color 0.06s ease, box-shadow 0.06s ease, transform 0.06s ease;
-}
-
-.custom .bumper.left {
-  left: 0;
-  transform: rotate(-10deg);
-}
-
-.custom .bumper.right {
-  right: 0;
-  transform: rotate(10deg);
-}
-
-.custom .bumper::after {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: #a8acb6;
-}
-
-.custom .bumper.left::after {
-  content: "LB";
-}
-
-.custom .bumper.right::after {
-  content: "RB";
-}
-
-.custom .bumper.pressed {
-  background: linear-gradient(180deg, #ffe299 0%, #d4a64a 100%);
-  border-color: #fff0c4;
-  box-shadow: 0 0 16px rgba(240, 203, 120, 0.8);
-}
-
-.custom .bumper.left.pressed {
-  transform: rotate(-10deg) translateY(2px);
-}
-
-.custom .bumper.right.pressed {
-  transform: rotate(10deg) translateY(2px);
-}
-
-.custom .bumper.pressed::after {
-  color: #111215;
-}
-
-/* Guide / Flydigi Logo (Meta) */
-.custom .meta {
-  position: absolute;
-  left: 353px;
-  top: 108px;
-  width: 44px;
-  height: 40px;
-  background-color: transparent;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 40'%3E%3Cpath d='M8 10 L22 33 L36 10 L29 10 L22 22 L15 10 Z' fill='%23d8dce6'/%3E%3Cpath d='M18 10 L22 17 L26 10 Z' fill='%23f0cb78'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  opacity: 1;
-  transition: filter 0.06s ease, transform 0.06s ease;
-}
-
-.custom .meta.pressed {
-  filter: drop-shadow(0 0 10px #f0cb78) brightness(1.3);
-  transform: scale(0.95);
-}
-
-/* View & Menu (Angled pills like Vader 5 Pro) */
-.custom .arrows {
-  position: absolute;
-  left: 300px;
-  top: 146px;
-  width: 150px;
-  height: 28px;
-}
-
-.custom .back,
-.custom .start {
-  position: absolute;
-  top: 6px;
-  width: 28px;
-  height: 14px;
-  box-sizing: border-box;
-  border-radius: 7px;
-  border: 2px solid #484b54;
-  background: #1a1b20;
-  background-image: none;
-  background-position: 0 0;
-  opacity: 1;
-  transition: background 0.06s ease, border-color 0.06s ease, box-shadow 0.06s ease;
-}
-
-.custom .back {
-  left: 2px;
-  transform: rotate(28deg);
-}
-
-.custom .start {
-  right: 2px;
-  transform: rotate(-28deg);
-}
-
-.custom .back.pressed,
-.custom .start.pressed {
-  background: #f0cb78;
-  border-color: #fff0c4;
-  box-shadow: 0 0 12px rgba(240, 203, 120, 0.85);
-}
-
-/* Analog Sticks (LS / RS) */
-.custom .sticks {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 750px;
-  height: 560px;
-  pointer-events: none;
-}
-
+.custom .sticks { left: 0; top: 0; width: 750px; height: 531px; pointer-events: none; }
+.custom.disconnected .sticks { display: block; }
 .custom .stick {
-  position: absolute;
-  width: 76px;
-  height: 76px;
-  box-sizing: border-box;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 34%, #3c3f48 0%, #1d1f24 58%, #0f1013 100%);
-  background-image: none;
-  background-position: 0 0;
-  border: 2px solid #525661;
-  box-shadow: inset 0 0 0 7px #17181c, inset 0 0 14px rgba(0, 0, 0, 0.85), 0 6px 12px rgba(0, 0, 0, 0.65);
-  transition: border-color 0.06s ease, box-shadow 0.06s ease;
+  position: absolute; width: 78px; height: 78px; box-sizing: border-box;
+  background: transparent url("https://raw.githubusercontent.com/cebondlovu/Vader-5-Pro-GPV/main/assets/vader-5-pro-photo.png") no-repeat;
+  background-size: 750px 531px;
+  border: 0; border-radius: 50%; box-shadow: none; opacity: 1;
+  /* GPV changes the margins for live stick travel; do not animate them. */
 }
-
-.custom .stick.left {
-  left: 176px;
-  top: 167px;
-}
-
-.custom .stick.right {
-  left: 418px;
-  top: 268px;
-}
-
+.custom .stick.left { left: 175px; top: 121px; background-position: -175px -121px; }
+.custom .stick.right { left: 411px; top: 206px; background-position: -411px -206px; }
 .custom .stick.pressed {
-  border-color: #f0cb78;
-  background: radial-gradient(circle at 38% 34%, #f4d488 0%, #b88a38 68%, #6d4f1c 100%);
-  box-shadow: inset 0 0 0 6px #8e6928, 0 0 20px rgba(240, 203, 120, 0.8);
+  box-shadow: inset 0 0 0 3px #f3ca73, 0 0 15px #e9b952b3;
 }
-
-/* Rotary-Pivoted D-Pad 2.0 */
-.custom .dpad {
-  position: absolute;
-  left: 239px;
-  top: 263px;
-  width: 94px;
-  height: 94px;
-}
-
-.custom .dpad::before {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 5px;
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, #1b1c20, #2b2d34, #17181c, #2b2d34, #1b1c20, #2b2d34, #17181c, #2b2d34, #1b1c20);
-  border: 1.5px solid #3c3f48;
-  z-index: 0;
-}
-
-.custom .dpad::after {
-  content: "";
-  position: absolute;
-  left: 32px;
-  top: 32px;
-  width: 30px;
-  height: 30px;
-  background: #22242a;
-  z-index: 2;
-}
-
-.custom .face {
-  position: absolute;
-  box-sizing: border-box;
-  background: #22242a;
-  background-image: none;
-  background-position: 0 0;
-  border: 1.5px solid #454852;
-  opacity: 1;
-  z-index: 1;
-  transition: background 0.05s ease, border-color 0.05s ease, box-shadow 0.05s ease;
-}
-
-.custom .face.up {
-  left: 32px;
-  top: 0;
-  width: 30px;
-  height: 34px;
-  border-radius: 6px 6px 0 0;
-  border-bottom: none;
-}
-
-.custom .face.down {
-  left: 32px;
-  bottom: 0;
-  width: 30px;
-  height: 34px;
-  border-radius: 0 0 6px 6px;
-  border-top: none;
-}
-
-.custom .face.left {
-  left: 0;
-  top: 32px;
-  width: 34px;
-  height: 30px;
-  border-radius: 6px 0 0 6px;
-  border-right: none;
-}
-
-.custom .face.right {
-  right: 0;
-  top: 32px;
-  width: 34px;
-  height: 30px;
-  border-radius: 0 6px 6px 0;
-  border-left: none;
-}
-
-.custom .face.pressed {
-  background: #f0cb78;
-  border-color: #fff0c4;
-  box-shadow: 0 0 14px rgba(240, 203, 120, 0.85);
-  z-index: 3;
-}
-
-/* ABXY Mechanical Face Buttons */
-.custom .abxy {
-  position: absolute;
-  left: 467px;
-  top: 136px;
-  width: 138px;
-  height: 138px;
-}
-
+.custom .abxy { left: 466px; top: 113px; width: 124px; height: 117px; }
 .custom .button {
-  position: absolute;
-  width: 44px;
-  height: 44px;
-  box-sizing: border-box;
-  border-radius: 50%;
-  border: 2px solid #4d505b;
-  background: radial-gradient(circle at 35% 30%, #2b2d34 0%, #141519 100%);
-  background-image: none;
-  background-position: 0 0;
-  opacity: 1;
-  transition: background 0.05s ease, border-color 0.05s ease, box-shadow 0.05s ease, transform 0.05s ease;
+  position: absolute; width: 44px; height: 44px; box-sizing: border-box;
+  border-radius: 50%; border: 0; background: none; opacity: 1;
+  box-shadow: none; transform: none; font-size: 0;
 }
-
-.custom .button::after {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: Arial, sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  color: #e4e6ec;
-}
-
-.custom .button.y {
-  left: 47px;
-  top: 0;
-}
-
-.custom .button.y::after {
-  content: "Y";
-}
-
-.custom .button.a {
-  left: 47px;
-  bottom: 0;
-}
-
-.custom .button.a::after {
-  content: "A";
-}
-
-.custom .button.x {
-  left: 0;
-  top: 47px;
-}
-
-.custom .button.x::after {
-  content: "X";
-}
-
-.custom .button.b {
-  right: 0;
-  top: 47px;
-}
-
-.custom .button.b::after {
-  content: "B";
-}
-
+.custom .button::after { content: none; }
+.custom .button.y { left: 40px; top: 0; right: auto; bottom: auto; }
+.custom .button.x { left: 0; top: 35px; right: auto; bottom: auto; }
+.custom .button.b { left: 80px; top: 40px; right: auto; bottom: auto; }
+.custom .button.a { left: 40px; top: 71px; right: auto; bottom: auto; }
 .custom .button.pressed {
-  background: linear-gradient(180deg, #ffe299 0%, #d4a64a 100%);
-  border-color: #fff0c4;
-  box-shadow: 0 0 18px rgba(240, 203, 120, 0.85);
-  transform: scale(0.93);
+  background: #f4c66c99;
+  box-shadow: inset 0 0 0 2px #ffe2a0, 0 0 15px #e9b952c4;
 }
-
-.custom .button.pressed::after {
-  color: #111215;
+.custom .dpad { left: 234px; top: 195px; width: 112px; height: 112px; }
+.custom .dpad::before, .custom .dpad::after { content: none; }
+.custom .face {
+  position: absolute; box-sizing: border-box; border: 0;
+  background: none; opacity: 1; box-shadow: none;
 }
+.custom .face.up { left: 36px; top: 0; width: 40px; height: 43px; border-radius: 15px 15px 4px 4px; }
+.custom .face.down { left: 36px; bottom: 0; width: 40px; height: 43px; border-radius: 4px 4px 15px 15px; }
+.custom .face.left { left: 0; top: 36px; width: 43px; height: 40px; border-radius: 15px 4px 4px 15px; }
+.custom .face.right { right: 0; top: 36px; width: 43px; height: 40px; border-radius: 4px 15px 15px 4px; }
+.custom .face.pressed {
+  background: #f4c66c99; box-shadow: inset 0 0 0 2px #ffe2a0, 0 0 12px #e9b952b3;
+}
+.custom .arrows { left: 299px; top: 143px; width: 145px; height: 42px; }
+.custom .back, .custom .start {
+  position: absolute; top: 0; width: 42px; height: 23px; box-sizing: border-box;
+  border: 0; border-radius: 10px; background: none; box-shadow: none; opacity: 1;
+}
+.custom .back { left: 0; transform: rotate(43deg); }
+.custom .start { right: 0; transform: rotate(-43deg); }
+.custom .back.pressed, .custom .start.pressed {
+  background: #f4c66c99; box-shadow: inset 0 0 0 2px #ffe2a0, 0 0 12px #e9b952b3;
+}
+.custom .meta {
+  position: absolute; left: 345px; top: 93px; width: 54px; height: 49px;
+  margin: 0; background: none; border: 0; opacity: 1;
+  clip-path: polygon(0 0, 100% 0, 51% 100%);
+}
+.custom .meta.pressed { background: #f4c66c99; filter: drop-shadow(0 0 10px #f3ca73); }
+.custom .triggers { left: 162px; top: 57px; width: 426px; height: 43px; }
+.custom .trigger, .custom .trigger-button {
+  position: absolute; top: 0; width: 103px; height: 30px;
+  box-sizing: border-box; border: 0; border-radius: 65% 65% 12px 12px;
+  margin: 0; background: none; box-shadow: none;
+}
+.custom .trigger-button { opacity: 1; }
+.custom .trigger-button::after { content: none; }
+.custom .trigger { opacity: 0; z-index: 2; background: #f3ca73cc; box-shadow: 0 0 12px #e9b952a6; }
+.custom .trigger.left, .custom .trigger-button.left { left: 0; transform: rotate(-14deg); }
+.custom .trigger.right, .custom .trigger-button.right { right: 0; transform: rotate(14deg); }
+.custom .trigger::after {
+  content: "LT"; display: grid; place-items: center; width: 100%; height: 100%;
+  color: #17130b; font: bold 12px Arial,sans-serif;
+}
+.custom .trigger.right::after { content: "RT"; }
+.custom .bumpers { left: 132px; top: 89px; width: 486px; height: 36px; }
+.custom .bumper {
+  position: absolute; top: 0; width: 125px; height: 21px;
+  border: 0; border-radius: 50% 50% 8px 8px; background: none; box-shadow: none; opacity: 1;
+}
+.custom .bumper.left { left: 0; transform: rotate(-19deg); }
+.custom .bumper.right { right: 0; transform: rotate(19deg); }
+.custom .bumper.pressed { background: #f4c66caa; box-shadow: 0 0 12px #e9b952a6; }
+.custom .bumper::after { content: none; }

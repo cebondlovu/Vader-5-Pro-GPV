@@ -1,29 +1,33 @@
 # Vader 5 Pro GPV skin
 
-Flydigi Vader 5 Pro custom CSS skin for Gamepad Viewer, using embedded SVG artwork.
+A realistic black-and-gold Flydigi Vader 5 Pro skin for Gamepad Viewer, based on the supplied product reference.
 
-## GPV 2 Beta
+## Use in GPV 2 Beta
 
-Select **Custom CSS URL** as the GamePad skin and paste this URL into the Custom CSS URL field:
+Select **Custom CSS URL** and paste:
 
 https://raw.githubusercontent.com/cebondlovu/Vader-5-Pro-GPV/main/vader-5-pro.css
 
-Paste the URL, rather than the stylesheet source or the GitHub file page.
+[Edit the configured Vader 5 pro overlay](https://beta.gamepadviewer.com/gamepads/DgKQWaoBaD)
 
-## Classic Gamepad Viewer and OBS
+[Open the OBS overlay](https://overlay.gamepadviewer.com/gamepad/DgKQWaoBaD)
 
-[Open the skin](https://gamepadviewer.com/?p=1&css=https%3A%2F%2Fraw.githubusercontent.com%2Fcebondlovu%2FVader-5-Pro-GPV%2Fmain%2Fvader-5-pro.css)
+## OBS
 
-Use this viewer URL as an OBS Browser Source at **750 x 560**. The skin background is transparent. Change `p=1` to the player number of your connected controller when necessary.
+Add the overlay URL as a Browser Source. Set width **750** and height **531**. The artwork has a transparent background.
 
-## Inputs
+## Artwork and animation
 
-This stylesheet styles GPV's standard controller elements: ABXY, D-pad, sticks and stick clicks, bumpers, triggers, View/Menu and Guide. GPV supplies the actual input events.
+The shell uses transparent photographic-style artwork edited from the user's reference. The two thumbstick caps are separate CSS layers sampled from the complete controller image, so GPV can move them above the sockets.
 
-C and Z are currently static artwork. This CSS alone does not add independent input detection for C/Z, rear paddles or other extra buttons. Their availability depends on what the controller mode and browser expose, as well as GPV's mapping support.
+ABXY, D-pad, stick clicks, bumpers, triggers and menu/guide controls use gold input highlights. GPV supplies the actual input events; this repository does not install drivers or remapping software.
 
-## Updating
+C and Z appear in the artwork. Independent C/Z and rear-button detection is not implemented by this CSS; those inputs depend on what the controller mode/browser exposes and GPV supports.
 
-Edit `vader-5-pro.css` on `main`. Allow for caching before refreshed styles appear.
+The disconnected preview shows the complete controller for layout inspection. Live controller input still needs to be checked on the user's device.
 
-This is an unofficial community skin and is not affiliated with Flydigi or Gamepad Viewer.
+## Caching
+
+Raw GitHub URLs can be cached. An immutable commit URL can be used in GPV when immediate updates are required; switch to the next revision URL after future updates.
+
+This is an unofficial community skin, not affiliated with Flydigi or Gamepad Viewer.
